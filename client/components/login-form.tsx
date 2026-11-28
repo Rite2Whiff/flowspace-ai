@@ -38,6 +38,7 @@ export function LoginForm({
 
   async function formSubmit(data: z.infer<typeof loginSchema>) {
     const response = await login(data.username, data.password);
+    console.log(response);
     router.push("/dashboard");
   }
 
