@@ -44,7 +44,10 @@ router.post("/login", async (req, res) => {
     } else {
       const findUser = await db.orm.public.User.whereUnique({
         username: result.data.username,
-      }).first();
+      })
+        .include("workSpace")
+        .first();
+
       if (!findUser) {
         return res.status(404).json({
           message: "User not found",
@@ -66,6 +69,7 @@ router.post("/login", async (req, res) => {
         },
         process.env.JWT_USER!,
       );
+
       res.status(200).json({
         message: "You have successfully logged in",
         token,
@@ -73,6 +77,7 @@ router.post("/login", async (req, res) => {
           id: findUser.id,
           email: findUser.email,
           username: findUser.username,
+          defaultWorkSpaceId: findUser?.workSpace?.[0]?.id ?? null,
         },
       });
     }
@@ -83,7 +88,9 @@ router.post("/login", async (req, res) => {
 
 router.get("/me", authMiddleware, async (req, res) => {
   const userId = req.userId;
-  const findUser = await db.orm.public.User.whereUnique({ id: userId }).first();
+  const findUser = await db.orm.public.User.whereUnique({ id: userId })
+    .include("workSpace")
+    .first();
   if (!findUser) {
     return res.status(404).json({
       message: "User not found",
@@ -94,6 +101,7 @@ router.get("/me", authMiddleware, async (req, res) => {
       id: findUser.id,
       username: findUser.username,
       email: findUser.email,
+      defaultWorkSpaceId: findUser?.workSpace?.[0]?.id ?? null,
     },
   });
 });

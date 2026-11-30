@@ -16,11 +16,11 @@ import {
 } from "@/components/ui/sidebar";
 import { EmptyWorkSpaceState } from "@/components/workSpace/EmptyWorkSpaceState";
 import { WorkSpace } from "@/components/workSpace/workSpace";
-import useWorkSpace from "@/context/workSpaceContext";
+import { useAuth } from "@/context/authContext";
 import { usePathname } from "next/navigation";
 
 export default function Page() {
-  const { workSpace } = useWorkSpace();
+  const { user } = useAuth();
   const pathname = usePathname();
   return (
     <SidebarProvider>
@@ -50,7 +50,11 @@ export default function Page() {
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
           {pathname === "/dashboard" &&
-            (workSpace.length === 0 ? <EmptyWorkSpaceState /> : <WorkSpace />)}
+            (user?.defaultWorkSpaceId ? (
+              <WorkSpace />
+            ) : (
+              <EmptyWorkSpaceState />
+            ))}
           <div className="min-h-[100vh] flex-1 rounded-xl bg-muted/50 md:min-h-min" />
         </div>
       </SidebarInset>

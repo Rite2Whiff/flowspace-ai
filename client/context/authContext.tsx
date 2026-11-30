@@ -1,7 +1,6 @@
 "use client";
 import { User, UserLoginResponse, UserSignupResponse } from "@/types/user";
 import axios from "axios";
-
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { useLoading } from "./loadingContext";
 import { useRouter } from "next/navigation";
