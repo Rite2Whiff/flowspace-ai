@@ -1,13 +1,15 @@
 "use client";
 import { createWorkSpaceResponse, WorkSpace } from "@/types/workSpace";
 import axios from "axios";
-import { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 
 type WorkSpaceContext = {
   workSpace: WorkSpace[] | [];
-  currentWorkSpace: WorkSpace | null;
   createWorkSpace: (title: string) => Promise<createWorkSpaceResponse>;
   getAllWorkSpaces: (userId: string) => Promise<void>;
+  currentWorkSpaceId: string;
+  setCurrentWorkSpaceId: React.Dispatch<React.SetStateAction<string>>;
+  getCurrentWorkSpace: (workSpaceId: string) => WorkSpace;
 };
 
 const WorkSpaceContext = createContext<WorkSpaceContext | null>(null);
@@ -18,9 +20,7 @@ export function WorkSpaceContextProvider({
   children: React.ReactNode;
 }) {
   const [workSpace, setWorkSpace] = useState<WorkSpace[] | []>([]);
-  const [currentWorkSpace, setCurrenWorkSpace] = useState<WorkSpace | null>(
-    null,
-  );
+  const [currentWorkSpaceId, setCurrentWorkSpaceId] = useState<string>();
 
   useEffect(() => {
     async function getWorkSpaces() {
@@ -28,7 +28,7 @@ export function WorkSpaceContextProvider({
         "http://localhost:3001/app/v1/workspace",
         { headers: { Authorization: localStorage.getItem("token") } },
       );
-      console.log(response);
+      setWorkSpace(response.data.workSpaces);
     }
 
     getWorkSpaces();
@@ -41,6 +41,7 @@ export function WorkSpaceContextProvider({
       { headers: { Authorization: localStorage.getItem("token") } },
     );
     setWorkSpace(response.data.workSpace);
+    setCurrentWorkSpaceId(response.data.workSpace.id);
     return response.data;
   }
 
@@ -51,9 +52,28 @@ export function WorkSpaceContextProvider({
     setWorkSpace(response.data.workSpaces);
   }
 
+  function getCurrentWorkSpace(workSpaceId: string) {
+    const currentWorkSpace = workSpace.find(
+      (workspace) => workspace.id === workSpaceId,
+    );
+
+    if (!currentWorkSpace) {
+      throw new Error("No workspace was found");
+    }
+
+    return currentWorkSpace;
+  }
+
   return (
     <WorkSpaceContext.Provider
-      value={{ createWorkSpace, workSpace, getAllWorkSpaces, currentWorkSpace }}
+      value={{
+        createWorkSpace,
+        workSpace,
+        getAllWorkSpaces,
+        currentWorkSpaceId,
+        setCurrentWorkSpaceId,
+        getCurrentWorkSpace,
+      }}
     >
       {children}
     </WorkSpaceContext.Provider>

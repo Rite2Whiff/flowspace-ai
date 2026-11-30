@@ -17,7 +17,7 @@ import {
 import { NavMain } from "./nav-main";
 import { NavProjects } from "./nav-projects";
 import { NavUser } from "./nav-user";
-import { TeamSwitcher } from "./workspace-switcher";
+import { WorkSpaceSwitcher } from "./workspace-switcher";
 import {
   Sidebar,
   SidebarContent,
@@ -26,6 +26,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { useAuth } from "@/context/authContext";
+import useWorkSpace from "@/context/workSpaceContext";
 
 // This is sample data.
 const data = {
@@ -33,17 +34,14 @@ const data = {
     {
       name: "Acme Inc",
       logo: GalleryVerticalEnd,
-      plan: "Enterprise",
     },
     {
       name: "Acme Corp.",
       logo: AudioWaveform,
-      plan: "Startup",
     },
     {
       name: "Evil Corp.",
       logo: Command,
-      plan: "Free",
     },
   ],
   navMain: [
@@ -154,10 +152,12 @@ const data = {
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { user } = useAuth();
+  const { workSpace } = useWorkSpace();
+
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
-        <TeamSwitcher teams={data.teams} />
+        <WorkSpaceSwitcher workSpaces={workSpace} />
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />

@@ -78,6 +78,7 @@ router.post("/login", async (req, res) => {
           email: findUser.email,
           username: findUser.username,
           defaultWorkSpaceId: findUser?.workSpace?.[0]?.id ?? null,
+          workSpaceName: findUser?.workSpace.map((w) => w.title),
         },
       });
     }
@@ -102,6 +103,7 @@ router.get("/me", authMiddleware, async (req, res) => {
       username: findUser.username,
       email: findUser.email,
       defaultWorkSpaceId: findUser?.workSpace?.[0]?.id ?? null,
+      workSpaceName: findUser?.workSpace.map((w) => w.title),
     },
   });
 });

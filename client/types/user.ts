@@ -4,6 +4,7 @@ export type User = {
   email: string;
   password: string;
   defaultWorkSpaceId: string;
+  workSpaceName: string[];
 };
 
 export type UserSignupResponse = {
