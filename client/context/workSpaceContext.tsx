@@ -7,9 +7,9 @@ type WorkSpaceContext = {
   workSpace: WorkSpace[] | [];
   createWorkSpace: (title: string) => Promise<createWorkSpaceResponse>;
   getAllWorkSpaces: (userId: string) => Promise<void>;
-  currentWorkSpaceId: string;
-  setCurrentWorkSpaceId: React.Dispatch<React.SetStateAction<string>>;
-  getCurrentWorkSpace: (workSpaceId: string) => WorkSpace;
+  currentWorkSpaceId: string | null;
+  setCurrentWorkSpaceId: React.Dispatch<React.SetStateAction<string | null>>;
+  getCurrentWorkSpace: () => WorkSpace;
 };
 
 const WorkSpaceContext = createContext<WorkSpaceContext | null>(null);
@@ -20,7 +20,9 @@ export function WorkSpaceContextProvider({
   children: React.ReactNode;
 }) {
   const [workSpace, setWorkSpace] = useState<WorkSpace[] | []>([]);
-  const [currentWorkSpaceId, setCurrentWorkSpaceId] = useState<string>();
+  const [currentWorkSpaceId, setCurrentWorkSpaceId] = useState<string | null>(
+    null,
+  );
 
   useEffect(() => {
     async function getWorkSpaces() {
@@ -42,6 +44,8 @@ export function WorkSpaceContextProvider({
     );
     setWorkSpace(response.data.workSpace);
     setCurrentWorkSpaceId(response.data.workSpace.id);
+    setCurrentWorkSpaceId(response.data.workSpace.id);
+    localStorage.setItem("currentWorkSpaceId", response.data.workSpace.id);
     return response.data;
   }
 
@@ -52,15 +56,15 @@ export function WorkSpaceContextProvider({
     setWorkSpace(response.data.workSpaces);
   }
 
-  function getCurrentWorkSpace(workSpaceId: string) {
+  function getCurrentWorkSpace() {
     const currentWorkSpace = workSpace.find(
-      (workspace) => workspace.id === workSpaceId,
+      (workspace) =>
+        workspace.id === localStorage.getItem("currentWorkSpaceId"),
     );
 
     if (!currentWorkSpace) {
-      throw new Error("No workspace was found");
+      throw new Error("Workspace not found");
     }
-
     return currentWorkSpace;
   }
 

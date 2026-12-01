@@ -20,10 +20,24 @@ import {
 } from "@/components/ui/sidebar";
 import { WorkSpace } from "@/types/workSpace";
 import useWorkSpace from "@/context/workSpaceContext";
+import { DialogTrigger } from "./ui/dialog";
+import { useEffect } from "react";
 
 export function WorkSpaceSwitcher({ workSpaces }: { workSpaces: WorkSpace[] }) {
   const { isMobile } = useSidebar();
-  const { workSpace } = useWorkSpace();
+  const {
+    workSpace,
+    currentWorkSpaceId,
+    setCurrentWorkSpaceId,
+    getCurrentWorkSpace,
+  } = useWorkSpace();
+  console.log(currentWorkSpaceId);
+
+  useEffect(() => {
+    if (localStorage.getItem("currentWorkSpaceId")) {
+      setCurrentWorkSpaceId(localStorage.getItem("currentWorkSpaceId"));
+    }
+  }, [setCurrentWorkSpaceId]);
 
   if (!workSpaces[0]) {
     return null;
@@ -41,7 +55,7 @@ export function WorkSpaceSwitcher({ workSpaces }: { workSpaces: WorkSpace[] }) {
               >
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">
-                    {workSpaces[0].title}
+                    {getCurrentWorkSpace().title}
                   </span>
                 </div>
                 <ChevronsUpDown className="ml-auto" />
@@ -56,22 +70,36 @@ export function WorkSpaceSwitcher({ workSpaces }: { workSpaces: WorkSpace[] }) {
           >
             <DropdownMenuGroup>
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                Your WorkSpaces
+                Your Workspaces
               </DropdownMenuLabel>
             </DropdownMenuGroup>
             {workSpace.map((workSpace, index) => (
-              <DropdownMenuItem key={workSpace.id} className="gap-2 p-2">
+              <DropdownMenuItem
+                key={workSpace.id}
+                className="gap-2 p-2"
+                onClick={() => {
+                  localStorage.setItem("currentWorkSpaceId", workSpace.id);
+                  setCurrentWorkSpaceId(workSpace.id);
+                }}
+              >
                 {workSpace.title}
                 <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
               </DropdownMenuItem>
             ))}
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="gap-2 p-2">
-              <div className="flex size-6 items-center justify-center rounded-md border bg-transparent">
-                <Plus className="size-4" />
-              </div>
-              <div className="font-medium text-muted-foreground">Add team</div>
-            </DropdownMenuItem>
+            <DialogTrigger
+              nativeButton={false}
+              render={
+                <DropdownMenuItem className="gap-2 p-2">
+                  <div className="flex size-6 items-center justify-center rounded-md border bg-transparent">
+                    <Plus className="size-4" />
+                  </div>
+                  <div className="font-medium text-muted-foreground">
+                    add workspace
+                  </div>
+                </DropdownMenuItem>
+              }
+            />
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>

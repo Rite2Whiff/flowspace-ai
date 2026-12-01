@@ -1,4 +1,5 @@
-import { CreateWorkSpace } from "./create-workspace";
+import { Button } from "../ui/button";
+import { DialogTrigger } from "../ui/dialog";
 
 export function EmptyWorkSpaceState() {
   return (
@@ -8,7 +9,7 @@ export function EmptyWorkSpaceState() {
         Your projects and tasks will live inside workspaces. Let us create your
         first one to get started.
       </p>
-      <CreateWorkSpace />
+      <DialogTrigger render={<Button>Create your first workspace</Button>} />
     </div>
   );
 }

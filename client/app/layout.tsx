@@ -3,6 +3,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LoadingContextProvider } from "@/context/loadingContext";
+import { WorkSpaceContextProvider } from "@/context/workSpaceContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-screen flex flex-col ">
         <LoadingContextProvider>
-          <AuthContextProvider>{children}</AuthContextProvider>
+          <AuthContextProvider>
+            <WorkSpaceContextProvider>{children}</WorkSpaceContextProvider>
+          </AuthContextProvider>
         </LoadingContextProvider>
       </body>
     </html>
