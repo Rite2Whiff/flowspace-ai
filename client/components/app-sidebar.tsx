@@ -160,8 +160,17 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <WorkSpaceSwitcher workSpaces={workSpace} />
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
-        <NavProjects projects={data.projects} />
+        {user?.defaultWorkSpaceId ? (
+          <>
+            {" "}
+            <NavMain items={data.navMain} />
+            <NavProjects projects={data.projects} />
+          </>
+        ) : (
+          <div className="min-h-full flex justify-center items-center">
+            <p>no workpace found</p>
+          </div>
+        )}
       </SidebarContent>
       <SidebarFooter>{user && <NavUser user={user} />}</SidebarFooter>
       <SidebarRail />
