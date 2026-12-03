@@ -21,7 +21,6 @@ import {
 import { WorkSpace } from "@/types/workSpace";
 import useWorkSpace from "@/context/workSpaceContext";
 import { DialogTrigger } from "./ui/dialog";
-import { useEffect } from "react";
 
 export function WorkSpaceSwitcher({ workSpaces }: { workSpaces: WorkSpace[] }) {
   const { isMobile } = useSidebar();
@@ -32,12 +31,6 @@ export function WorkSpaceSwitcher({ workSpaces }: { workSpaces: WorkSpace[] }) {
     getCurrentWorkSpace,
   } = useWorkSpace();
   console.log(currentWorkSpaceId);
-
-  useEffect(() => {
-    if (localStorage.getItem("currentWorkSpaceId")) {
-      setCurrentWorkSpaceId(localStorage.getItem("currentWorkSpaceId"));
-    }
-  }, [setCurrentWorkSpaceId]);
 
   if (!workSpaces[0]) {
     return null;
