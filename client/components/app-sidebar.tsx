@@ -152,12 +152,11 @@ const data = {
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { user } = useAuth();
-  const { workSpace } = useWorkSpace();
 
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
-        <WorkSpaceSwitcher workSpaces={workSpace} />
+        <WorkSpaceSwitcher />
       </SidebarHeader>
       <SidebarContent>
         {user?.defaultWorkSpaceId ? (

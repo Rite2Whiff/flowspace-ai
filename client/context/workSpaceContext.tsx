@@ -6,10 +6,10 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 type WorkSpaceContext = {
   workSpace: WorkSpace[] | [];
   createWorkSpace: (title: string) => Promise<createWorkSpaceResponse>;
-  getAllWorkSpaces: (userId: string) => Promise<void>;
+  getAllWorkSpaces: (userId: string) => Promise<WorkSpace[]>;
   currentWorkSpaceId: string | null;
   setCurrentWorkSpaceId: React.Dispatch<React.SetStateAction<string | null>>;
-  getCurrentWorkSpace: () => WorkSpace;
+  getCurrentWorkSpace: () => WorkSpace | null;
 };
 
 const WorkSpaceContext = createContext<WorkSpaceContext | null>(null);
@@ -33,7 +33,9 @@ export function WorkSpaceContextProvider({
       setWorkSpace(response.data.workSpaces);
     }
 
-    getWorkSpaces();
+    if (localStorage.getItem("token")) {
+      getWorkSpaces();
+    }
   }, []);
 
   async function createWorkSpace(title: string) {
@@ -54,6 +56,7 @@ export function WorkSpaceContextProvider({
       headers: { Authorization: localStorage.getItem("token") },
     });
     setWorkSpace(response.data.workSpaces);
+    return response.data;
   }
 
   function getCurrentWorkSpace() {
@@ -63,8 +66,9 @@ export function WorkSpaceContextProvider({
     );
 
     if (!currentWorkSpace) {
-      throw new Error("Workspace not found");
+      return null;
     }
+
     return currentWorkSpace;
   }
 

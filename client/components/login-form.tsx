@@ -21,6 +21,7 @@ import { useAuth } from "@/context/authContext";
 import { loginSchema } from "@/lib/schemas/authSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
+import useWorkSpace from "@/context/workSpaceContext";
 
 export function LoginForm({
   className,
@@ -35,11 +36,12 @@ export function LoginForm({
     },
   });
   const router = useRouter();
+  const { getAllWorkSpaces } = useWorkSpace();
 
   async function formSubmit(data: z.infer<typeof loginSchema>) {
     const response = await login(data.username, data.password);
-    console.log(response);
-    console.log(response.user.defaultWorkSpaceId);
+    const workSpaceResponse = await getAllWorkSpaces(response.user.id);
+    console.log(workSpaceResponse);
     router.push("/dashboard");
   }
 

@@ -18,21 +18,21 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { WorkSpace } from "@/types/workSpace";
+
 import useWorkSpace from "@/context/workSpaceContext";
 import { DialogTrigger } from "./ui/dialog";
 
-export function WorkSpaceSwitcher({ workSpaces }: { workSpaces: WorkSpace[] }) {
+export function WorkSpaceSwitcher() {
   const { isMobile } = useSidebar();
   const {
     workSpace,
-    currentWorkSpaceId,
+
     setCurrentWorkSpaceId,
     getCurrentWorkSpace,
+    currentWorkSpaceId,
   } = useWorkSpace();
-  console.log(currentWorkSpaceId);
 
-  if (!workSpaces[0]) {
+  if (!getCurrentWorkSpace) {
     return null;
   }
 
@@ -48,7 +48,9 @@ export function WorkSpaceSwitcher({ workSpaces }: { workSpaces: WorkSpace[] }) {
               >
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">
-                    {getCurrentWorkSpace().title}
+                    {currentWorkSpaceId
+                      ? getCurrentWorkSpace()?.title
+                      : workSpace[0]?.title}
                   </span>
                 </div>
                 <ChevronsUpDown className="ml-auto" />

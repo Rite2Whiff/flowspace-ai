@@ -17,21 +17,11 @@ import {
 import { EmptyWorkSpaceState } from "@/components/workSpace/EmptyWorkSpaceState";
 import { WorkSpace } from "@/components/workSpace/workSpace";
 import { useAuth } from "@/context/authContext";
-import useWorkSpace from "@/context/workSpaceContext";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
 
 export default function Page() {
   const { user } = useAuth();
   const pathname = usePathname();
-
-  const { setCurrentWorkSpaceId } = useWorkSpace();
-
-  useEffect(() => {
-    if (localStorage.getItem("currentWorkSpaceId")) {
-      setCurrentWorkSpaceId(localStorage.getItem("currentWorkSpaceId"));
-    }
-  }, [setCurrentWorkSpaceId]);
 
   return (
     <SidebarProvider>
