@@ -24,17 +24,11 @@ import { DialogTrigger } from "./ui/dialog";
 
 export function WorkSpaceSwitcher() {
   const { isMobile } = useSidebar();
-  const {
-    workSpace,
+  const { workSpace, setCurrentWorkSpaceId, getCurrentWorkSpace } =
+    useWorkSpace();
 
-    setCurrentWorkSpaceId,
-    getCurrentWorkSpace,
-    currentWorkSpaceId,
-  } = useWorkSpace();
-
-  if (!getCurrentWorkSpace) {
-    return null;
-  }
+  console.log("this page has been refreshed");
+  console.log(workSpace);
 
   return (
     <SidebarMenu>
@@ -44,13 +38,19 @@ export function WorkSpaceSwitcher() {
             render={
               <SidebarMenuButton
                 size="lg"
-                className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                className={
+                  workSpace && workSpace.length > 0
+                    ? "data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                    : "hidden"
+                }
               >
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">
-                    {currentWorkSpaceId
+                    {workSpace && workSpace.length > 0
                       ? getCurrentWorkSpace()?.title
-                      : workSpace[0]?.title}
+                      : workSpace.length > 0
+                        ? workSpace[workSpace.length - 1].title
+                        : "loading..."}
                   </span>
                 </div>
                 <ChevronsUpDown className="ml-auto" />
@@ -68,19 +68,23 @@ export function WorkSpaceSwitcher() {
                 Your Workspaces
               </DropdownMenuLabel>
             </DropdownMenuGroup>
-            {workSpace.map((workSpace, index) => (
-              <DropdownMenuItem
-                key={workSpace.id}
-                className="gap-2 p-2"
-                onClick={() => {
-                  localStorage.setItem("currentWorkSpaceId", workSpace.id);
-                  setCurrentWorkSpaceId(workSpace.id);
-                }}
-              >
-                {workSpace.title}
-                <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
-              </DropdownMenuItem>
-            ))}
+            {workSpace.length > 0 ? (
+              workSpace.map((workSpace, index) => (
+                <DropdownMenuItem
+                  key={workSpace.id}
+                  className="gap-2 p-2"
+                  onClick={() => {
+                    localStorage.setItem("currentWorkSpaceId", workSpace.id);
+                    setCurrentWorkSpaceId(workSpace.id);
+                  }}
+                >
+                  {workSpace.title}
+                  <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
+                </DropdownMenuItem>
+              ))
+            ) : (
+              <DropdownMenuItem>{workSpace[0]?.title}</DropdownMenuItem>
+            )}
             <DropdownMenuSeparator />
             <DialogTrigger
               nativeButton={false}

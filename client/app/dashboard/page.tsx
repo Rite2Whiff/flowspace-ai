@@ -1,5 +1,6 @@
 "use client";
 import { AppSidebar } from "@/components/app-sidebar";
+import { Loading } from "@/components/loading";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -17,11 +18,17 @@ import {
 import { EmptyWorkSpaceState } from "@/components/workSpace/EmptyWorkSpaceState";
 import { WorkSpace } from "@/components/workSpace/workSpace";
 import { useAuth } from "@/context/authContext";
+import { useLoading } from "@/context/loadingContext";
 import { usePathname } from "next/navigation";
 
 export default function Page() {
   const { user } = useAuth();
   const pathname = usePathname();
+  const { loading } = useLoading();
+
+  if (loading) {
+    return <Loading />;
+  }
 
   return (
     <SidebarProvider>

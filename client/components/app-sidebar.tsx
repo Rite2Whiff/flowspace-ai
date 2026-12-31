@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 
 import { NavMain } from "./nav-main";
-import { NavProjects } from "./nav-projects";
 import { NavUser } from "./nav-user";
 import { WorkSpaceSwitcher } from "./workspace-switcher";
 import {
@@ -26,27 +25,12 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { useAuth } from "@/context/authContext";
-import useWorkSpace from "@/context/workSpaceContext";
 
 // This is sample data.
 const data = {
-  teams: [
-    {
-      name: "Acme Inc",
-      logo: GalleryVerticalEnd,
-    },
-    {
-      name: "Acme Corp.",
-      logo: AudioWaveform,
-    },
-    {
-      name: "Evil Corp.",
-      logo: Command,
-    },
-  ],
   navMain: [
     {
-      title: "Playground",
+      title: "Projects",
       url: "#",
       icon: SquareTerminal,
       isActive: true,
@@ -66,7 +50,7 @@ const data = {
       ],
     },
     {
-      title: "Models",
+      title: "Tasks",
       url: "#",
       icon: Bot,
       items: [
@@ -80,29 +64,6 @@ const data = {
         },
         {
           title: "Quantum",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Documentation",
-      url: "#",
-      icon: BookOpen,
-      items: [
-        {
-          title: "Introduction",
-          url: "#",
-        },
-        {
-          title: "Get Started",
-          url: "#",
-        },
-        {
-          title: "Tutorials",
-          url: "#",
-        },
-        {
-          title: "Changelog",
           url: "#",
         },
       ],
@@ -131,23 +92,6 @@ const data = {
       ],
     },
   ],
-  projects: [
-    {
-      name: "Design Engineering",
-      url: "#",
-      icon: Frame,
-    },
-    {
-      name: "Sales & Marketing",
-      url: "#",
-      icon: PieChart,
-    },
-    {
-      name: "Travel",
-      url: "#",
-      icon: Map,
-    },
-  ],
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
@@ -163,7 +107,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <>
             {" "}
             <NavMain items={data.navMain} />
-            <NavProjects projects={data.projects} />
           </>
         ) : (
           <div className="min-h-full flex justify-center items-center">

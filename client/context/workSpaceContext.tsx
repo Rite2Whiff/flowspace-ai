@@ -2,6 +2,7 @@
 import { createWorkSpaceResponse, WorkSpace } from "@/types/workSpace";
 import axios from "axios";
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { useLoading } from "./loadingContext";
 
 type WorkSpaceContext = {
   workSpace: WorkSpace[] | [];
@@ -23,6 +24,7 @@ export function WorkSpaceContextProvider({
   const [currentWorkSpaceId, setCurrentWorkSpaceId] = useState<string | null>(
     null,
   );
+  const { setLoading } = useLoading();
 
   useEffect(() => {
     async function getWorkSpaces() {
@@ -44,10 +46,10 @@ export function WorkSpaceContextProvider({
       { title },
       { headers: { Authorization: localStorage.getItem("token") } },
     );
-    setWorkSpace(response.data.workSpace);
-    setCurrentWorkSpaceId(response.data.workSpace.id);
+    setWorkSpace([...workSpace, response.data.workSpace]);
     setCurrentWorkSpaceId(response.data.workSpace.id);
     localStorage.setItem("currentWorkSpaceId", response.data.workSpace.id);
+    setLoading(false);
     return response.data;
   }
 

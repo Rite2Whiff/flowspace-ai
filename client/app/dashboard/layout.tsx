@@ -17,6 +17,7 @@ import useWorkSpace from "@/context/workSpaceContext";
 import { workSpaceSchema } from "@/lib/schemas/workSpaceSchema";
 import { Input } from "@base-ui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
@@ -26,6 +27,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const { loading } = useLoading();
+  const router = useRouter();
   const { createWorkSpace } = useWorkSpace();
   const form = useForm<z.infer<typeof workSpaceSchema>>({
     resolver: zodResolver(workSpaceSchema),
@@ -37,6 +39,7 @@ export default function DashboardLayout({
   async function submitForm(data: z.infer<typeof workSpaceSchema>) {
     const response = await createWorkSpace(data.title);
     console.log(response);
+    router.refresh();
   }
 
   return (
