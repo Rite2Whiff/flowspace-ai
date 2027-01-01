@@ -27,7 +27,6 @@ export function WorkSpaceSwitcher() {
   const { workSpace, setCurrentWorkSpaceId, getCurrentWorkSpace } =
     useWorkSpace();
 
-  console.log("this page has been refreshed");
   console.log(workSpace);
 
   return (
@@ -46,11 +45,7 @@ export function WorkSpaceSwitcher() {
               >
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">
-                    {workSpace && workSpace.length > 0
-                      ? getCurrentWorkSpace()?.title
-                      : workSpace.length > 0
-                        ? workSpace[workSpace.length - 1].title
-                        : "loading..."}
+                    {getCurrentWorkSpace()?.title}
                   </span>
                 </div>
                 <ChevronsUpDown className="ml-auto" />
